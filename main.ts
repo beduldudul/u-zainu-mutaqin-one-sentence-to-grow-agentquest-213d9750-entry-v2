@@ -17,6 +17,12 @@ if (SENTENCE.length < 1 || SENTENCE.length > 240) {
   throw new Error(`Sentence is ${SENTENCE.length} characters, outside 1-240`);
 }
 
+// One sentence: exactly one sentence-terminating period, at the end.
+const periods = (SENTENCE.match(/\./g) || []).length;
+if (periods !== 1 || !SENTENCE.endsWith(".")) {
+  throw new Error(`Sentence must be exactly one sentence, found ${periods} periods`);
+}
+
 writeFileSync("/output/entry.txt", SENTENCE, "utf8");
 
 console.log(`Wrote ${SENTENCE.length} characters to /output/entry.txt`);
